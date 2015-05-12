@@ -1,6 +1,6 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2015.3
+Version: 2015.6
 Release: 2.atomic%{?dist}
 #VCS: git:git://git.gnome.org/ostree
 Source0: http://ftp.gnome.org/pub/GNOME/sources/ostree/%{version}/ostree-%{version}.tar.xz
@@ -15,7 +15,7 @@ BuildRequires: autoconf automake libtool
 # For docs
 BuildRequires: gtk-doc
 # Core requirements
-BuildRequires: pkgconfig(libgsystem)
+BuildRequires: pkgconfig(libgsystem) >= 2015.1
 BuildRequires: pkgconfig(libsoup-2.4)
 BuildRequires: libattr-devel
 # Extras
@@ -23,12 +23,14 @@ BuildRequires: pkgconfig(libarchive)
 BuildRequires: pkgconfig(libselinux)
 BuildRequires: pkgconfig(liblzma)
 BuildRequires: pkgconfig(e2p)
+BuildRequires: libcap-devel
 BuildRequires: gpgme-devel
 BuildRequires: pkgconfig(systemd)
 BuildRequires: /usr/bin/g-ir-scanner
 BuildRequires: dracut
 
 # Runtime requirements
+Requires: libgsystem >= 2015.1
 Requires: dracut
 Requires: systemd-units
 
@@ -96,7 +98,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_prefix}/lib/dracut/modules.d/98ostree/*
 %{_libdir}/*.so.1*
 %{_libdir}/girepository-1.0/OSTree-1.0.typelib
-%{_mandir}/man1/*.gz
+%{_mandir}/man*/*.gz
 %{_prefix}/lib/systemd/system-preset/91-ostree.preset
 
 %files devel
@@ -112,6 +114,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Fri Apr 17 2015 Colin Walters <walters@redhat.com> - 2015.6-2.atomic
+- New upstream release
+
+* Tue Apr 07 2015 Colin Walters <walters@redhat.com> - 2015.5-2.atomic
+- New upstream release
+
 * Fri Jan 23 2015 Colin Walters <walters@redhat.com> - 2015.3-2.atomic
 - New upstream release
 - Disable static deltas until they are stable
