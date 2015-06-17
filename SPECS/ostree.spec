@@ -1,10 +1,18 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2015.6
-Release: 2.atomic%{?dist}
+Release: 2.atomic%{?dist}.2
 #VCS: git:git://git.gnome.org/ostree
 Source0: http://ftp.gnome.org/pub/GNOME/sources/ostree/%{version}/ostree-%{version}.tar.xz
 Source1: 91-ostree.preset
+### CentOS specific patches
+# We carry this one as it's a critical bug in upstream
+Patch0: sysroot-sort-returned-bootloader-configs.patch
+# This one is necessary - also a bug in upstream that
+# we hit but upstream didn't because they haven't rebuilt anaconda
+# with a newer ostree
+Patch1: 0001-sysroot-Close-sysroot-fd-in-finalize.patch
+###
 License: LGPLv2+
 URL: http://live.gnome.org/OSTree
 
@@ -114,6 +122,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Wed Jun 17 2015 Karanbir Singh <kbsingh@centos.org> - 2015.6-2.atomic.centos.2
+- Roll in upstream fix patches and ostree backport
+
 * Fri Apr 17 2015 Colin Walters <walters@redhat.com> - 2015.6-2.atomic
 - New upstream release
 
