@@ -1,12 +1,10 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2015.6
-Release: 4.atomic%{?dist}
+Version: 2015.9
+Release: 2.atomic%{?dist}
 #VCS: git:git://git.gnome.org/ostree
 Source0: http://ftp.gnome.org/pub/GNOME/sources/ostree/%{version}/ostree-%{version}.tar.xz
 Source1: 91-ostree.preset
-Patch0: 0001-sysroot-Close-sysroot-fd-in-finalize.patch
-Patch1: PR116.patch
 License: LGPLv2+
 URL: http://live.gnome.org/OSTree
 
@@ -116,6 +114,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Wed Sep 23 2015 Colin Walters <walters@redhat.com> - 2015.9-2.atomic
+- New upstream version
+
 * Sun May 31 2015 Colin Walters <walters@redhat.com> - 2015.6-4.atomic
 - Backport complete patch: Resolves: #1225088
 
