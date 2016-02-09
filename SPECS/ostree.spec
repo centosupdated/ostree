@@ -34,6 +34,9 @@ Requires: libgsystem >= 2015.1
 Requires: dracut
 Requires: systemd-units
 
+Patch1: 0001-init-fs-Explicitly-set-tmp-to-01777.patch
+Patch2: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
+
 %description
 OSTree is a tool for managing bootable, immutable, versioned
 filesystem trees. While it takes over some of the roles of tradtional
