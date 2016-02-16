@@ -1,10 +1,12 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2015.9
-Release: 2.atomic%{?dist}.0.1
+Version: 2016.1
+Release: 2.atomic%{?dist}
 #VCS: git:git://git.gnome.org/ostree
 Source0: http://ftp.gnome.org/pub/GNOME/sources/ostree/%{version}/ostree-%{version}.tar.xz
 Source1: 91-ostree.preset
+Patch0: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
+Patch1: 0001-fetcher-Fix-hung-GTlsInteraction.patch
 License: LGPLv2+
 URL: http://live.gnome.org/OSTree
 
@@ -28,14 +30,12 @@ BuildRequires: gpgme-devel
 BuildRequires: pkgconfig(systemd)
 BuildRequires: /usr/bin/g-ir-scanner
 BuildRequires: dracut
+BuildRequires:  bison
 
 # Runtime requirements
 Requires: libgsystem >= 2015.1
 Requires: dracut
 Requires: systemd-units
-
-Patch1: 0001-init-fs-Explicitly-set-tmp-to-01777.patch
-Patch2: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
 
 %description
 OSTree is a tool for managing bootable, immutable, versioned
@@ -117,6 +117,17 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Tue Feb 09 2016 Colin Walters <walters@redhat.com> - 2016.1-2.atomic
+- Backport patch to fix GTlsInteraction
+
+* Tue Jan 12 2016 Colin Walters <walters@redhat.com> - 2016.1-1.atomic
+- New upstream version
+- Apply patch to fix /tmp permission regression: Resolves: #1297745
+
+* Tue Dec 08 2015 Colin Walters <walters@redhat.com> - 2015.11-2.atomic
+- New upstream version
+- Continuation of: #1265756
+
 * Wed Sep 23 2015 Colin Walters <walters@redhat.com> - 2015.9-2.atomic
 - New upstream version
 
