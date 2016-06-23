@@ -1,12 +1,14 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2016.1
-Release: 2.atomic%{?dist}
-#VCS: git:git://git.gnome.org/ostree
-Source0: http://ftp.gnome.org/pub/GNOME/sources/ostree/%{version}/ostree-%{version}.tar.xz
+Version: 2016.5
+Release: 3.atomic%{?dist}
+#VCS: git:https://github.com/ostreedev/ostree
+# The source tarball is generated via make -C packaging dist-snapshot
+# which handles git submodules.
+Source0: %{name}-%{version}.tar.xz
 Source1: 91-ostree.preset
 Patch0: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
-Patch1: 0001-fetcher-Fix-hung-GTlsInteraction.patch
+Patch1: 0001-pull-Ensure-we-always-process-queue-only-from-main-t.patch
 License: LGPLv2+
 URL: http://live.gnome.org/OSTree
 
@@ -24,6 +26,7 @@ BuildRequires: libattr-devel
 BuildRequires: pkgconfig(libarchive)
 BuildRequires: pkgconfig(libselinux)
 BuildRequires: pkgconfig(liblzma)
+BuildRequires: pkgconfig(fuse)
 BuildRequires: pkgconfig(e2p)
 BuildRequires: libcap-devel
 BuildRequires: gpgme-devel
@@ -60,6 +63,12 @@ Requires: grub2
 
 %description grub2
 GRUB2 integration for OSTree
+
+%package fuse
+Summary: FUSE utilities for ostree
+
+%description fuse
+%{summary}
 
 %prep
 %autosetup -n ostree-%{version} -Sgit
@@ -104,6 +113,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man*/*.gz
 %{_prefix}/lib/systemd/system-preset/91-ostree.preset
 
+%files fuse
+%{_bindir}/rofiles-fuse
+
 %files devel
 %{_libdir}/lib*.so
 %{_includedir}/*
@@ -117,6 +129,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Tue Apr 19 2016 Colin Walters <walters@redhat.com> - 2016.5-2.atomic
+- New upstream version
+- Backport patch for detected race conditions in pull
+- Split off new fuse package with rofiles-fuse
+
 * Tue Feb 09 2016 Colin Walters <walters@redhat.com> - 2016.1-2.atomic
 - Backport patch to fix GTlsInteraction
 
