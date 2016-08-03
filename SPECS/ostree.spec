@@ -1,14 +1,13 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2016.5
-Release: 3.atomic%{?dist}
+Version: 2016.7
+Release: 2.atomic%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
 Source0: %{name}-%{version}.tar.xz
 Source1: 91-ostree.preset
 Patch0: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
-Patch1: 0001-pull-Ensure-we-always-process-queue-only-from-main-t.patch
 License: LGPLv2+
 URL: http://live.gnome.org/OSTree
 
@@ -30,7 +29,7 @@ BuildRequires: pkgconfig(fuse)
 BuildRequires: pkgconfig(e2p)
 BuildRequires: libcap-devel
 BuildRequires: gpgme-devel
-BuildRequires: pkgconfig(systemd)
+BuildRequires: pkgconfig(libsystemd)
 BuildRequires: /usr/bin/g-ir-scanner
 BuildRequires: dracut
 BuildRequires:  bison
@@ -66,6 +65,7 @@ GRUB2 integration for OSTree
 
 %package fuse
 Summary: FUSE utilities for ostree
+Requires: fuse
 
 %description fuse
 %{summary}
@@ -77,7 +77,6 @@ Summary: FUSE utilities for ostree
 env NOCONFIGURE=1 ./autogen.sh
 %configure --disable-silent-rules \
 	   --enable-gtk-doc \
-	   --disable-static-deltas \
 	   --with-selinux \
 	   --enable-libsoup-client-certs \
 	   --with-dracut
@@ -129,6 +128,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Fri Jul 08 2016 walters@redhat.com - 2016.7-2.atomic
+- New upstream version
+- Add ostree-fuse -> fuse requirement so people can unmount the result
+
 * Tue Apr 19 2016 Colin Walters <walters@redhat.com> - 2016.5-2.atomic
 - New upstream version
 - Backport patch for detected race conditions in pull
