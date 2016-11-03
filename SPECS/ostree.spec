@@ -1,7 +1,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2016.7
-Release: 2.atomic%{?dist}
+Version: 2016.10
+Release: 1.atomic%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
@@ -99,8 +99,6 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %doc COPYING README.md
 %{_bindir}/ostree
-%{_sbindir}/ostree-prepare-root
-%{_sbindir}/ostree-remount
 %{_datadir}/ostree/trusted.gpg.d
 %{_sysconfdir}/ostree
 %{_sysconfdir}/dracut.conf.d/ostree.conf
@@ -111,6 +109,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/girepository-1.0/OSTree-1.0.typelib
 %{_mandir}/man*/*.gz
 %{_prefix}/lib/systemd/system-preset/91-ostree.preset
+%{_prefix}/lib/ostree/ostree-prepare-root
+%{_prefix}/lib/ostree/ostree-remount
 
 %files fuse
 %{_bindir}/rofiles-fuse
@@ -128,7 +128,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
-* Fri Jul 08 2016 walters@redhat.com - 2016.7-2.atomic
+* Thu Sep 08 2016 walters@redhat.com - 2016.10-1
+- New upstream version
+
+* Fri Jul 08 2016 walters@redhat.com - 2016.7-3.atomic
 - New upstream version
 - Add ostree-fuse -> fuse requirement so people can unmount the result
 
