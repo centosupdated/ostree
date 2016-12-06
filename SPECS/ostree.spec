@@ -1,13 +1,14 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2016.10
-Release: 1.atomic%{?dist}
+Version: 2016.11
+Release: 2.atomic%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
 Source0: %{name}-%{version}.tar.xz
 Source1: 91-ostree.preset
 Patch0: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
+Patch1: 0001-OstreeFetcher-provide-proxy-credentials-if-needed.patch
 License: LGPLv2+
 URL: http://live.gnome.org/OSTree
 
@@ -128,6 +129,12 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/ostree/grub2*
 
 %changelog
+* Thu Nov 10 2016 Jonathan Lebon <jlebon@redhat.com> - 2016.11-2.atomic
+- Add ostree proxy patch (RHBZ: #1370558)
+
+* Mon Oct 24 2016 Colin Walters <walters@redhat.com>
+- New upstream version
+
 * Thu Sep 08 2016 walters@redhat.com - 2016.10-1
 - New upstream version
 
