@@ -1,13 +1,13 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2017.1
-Release: 3.atomic%{?dist}
+Version: 2017.3
+Release: 2%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
-Source0: %{name}-%{version}.tar.xz
+Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 Source1: 91-ostree.preset
-Patch0: 0001-ostree-remount-Explicitly-set-tmp-to-01777.patch
+Patch0: 0001-unlock-backport-sepolicy-fix.patch
 License: LGPLv2+
 URL: https://github.com/ostreedev/ostree
 
@@ -18,6 +18,7 @@ BuildRequires: autoconf automake libtool
 # For docs
 BuildRequires: gtk-doc
 # Core requirements
+BuildRequires: pkgconfig(zlib)
 BuildRequires: pkgconfig(libsoup-2.4)
 BuildRequires: libattr-devel
 # Extras
@@ -58,6 +59,7 @@ The %{name}-devel package includes the header files for the %{name} library.
 Summary: GRUB2 integration for OSTree
 Group: Development/Libraries
 Requires: grub2
+Requires: ostree
 
 %description grub2
 GRUB2 integration for OSTree
@@ -70,7 +72,7 @@ Requires: fuse
 %{summary}
 
 %prep
-%autosetup -n ostree-%{version} -Sgit
+%autosetup -n libostree-%{version} -Sgit
 
 %build
 env NOCONFIGURE=1 ./autogen.sh
@@ -78,7 +80,7 @@ env NOCONFIGURE=1 ./autogen.sh
 	   --enable-gtk-doc \
 	   --with-selinux \
 	   --enable-libsoup-client-certs \
-	   --with-dracut
+	   --with-dracut=yesbutnoconf
 make %{?_smp_mflags}
 
 %install
@@ -100,7 +102,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_bindir}/ostree
 %{_datadir}/ostree/trusted.gpg.d
 %{_sysconfdir}/ostree
-%{_sysconfdir}/dracut.conf.d/ostree.conf
 %dir %{_prefix}/lib/dracut/modules.d/98ostree
 %{_prefix}/lib/systemd/system/ostree*.service
 %{_prefix}/lib/dracut/modules.d/98ostree/*
@@ -110,7 +111,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_prefix}/lib/systemd/system-preset/91-ostree.preset
 %{_prefix}/lib/ostree/ostree-prepare-root
 %{_prefix}/lib/ostree/ostree-remount
-%{_libexecdir}/ostree/*
+%{_libexecdir}/libostree/*
 
 %files fuse
 %{_bindir}/rofiles-fuse
@@ -123,11 +124,24 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/gtk-doc/html/ostree
 %{_datadir}/gir-1.0/OSTree-1.0.gir
 
+%ifnarch s390 s390x %{arm}
 %files grub2
 %{_sysconfdir}/grub.d/*ostree
-%{_libexecdir}/ostree/grub2*
+%{_libexecdir}/libostree/grub2*
+%endif
 
 %changelog
+* Wed Mar 29 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.3.2
+- Backport fix for ovl selinux labeling
+  Resolves: #1436751
+
+* Tue Mar 21 2017 Colin Walters <walters@verbum.org> - 2017.3-1
+- New upstream version
+  Resolves: #1433422
+
+* Thu Mar 09 2017 Colin Walters <walters@verbum.org> - 2017.1-4.atomic
+- grub2: Add a requires on ostree
+
 * Thu Feb 23 2017 Colin Walters <walters@redhat.com> - 2017.1-3.atomic
 - Backport libmount unref patch
   Resolves: #1426280
