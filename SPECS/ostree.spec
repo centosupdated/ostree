@@ -1,13 +1,12 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2017.3
-Release: 2%{?dist}
+Version: 2017.5
+Release: 1%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 Source1: 91-ostree.preset
-Patch0: 0001-unlock-backport-sepolicy-fix.patch
 License: LGPLv2+
 URL: https://github.com/ostreedev/ostree
 
@@ -55,14 +54,20 @@ Requires: %{name} = %{version}-%{release}
 %description devel
 The %{name}-devel package includes the header files for the %{name} library.
 
+%ifnarch s390 s390x %{arm}
 %package grub2
 Summary: GRUB2 integration for OSTree
 Group: Development/Libraries
+%ifnarch aarch64
 Requires: grub2
+%else
+Requires: grub2-efi
+%endif
 Requires: ostree
 
 %description grub2
 GRUB2 integration for OSTree
+%endif
 
 %package fuse
 Summary: FUSE utilities for ostree
@@ -109,6 +114,8 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/girepository-1.0/OSTree-1.0.typelib
 %{_mandir}/man*/*.gz
 %{_prefix}/lib/systemd/system-preset/91-ostree.preset
+%exclude %{_sysconfdir}/grub.d/*ostree
+%exclude %{_libexecdir}/libostree/grub2*
 %{_prefix}/lib/ostree/ostree-prepare-root
 %{_prefix}/lib/ostree/ostree-remount
 %{_libexecdir}/libostree/*
@@ -131,7 +138,15 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
-* Wed Mar 29 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.3.2
+* Mon May 01 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-1
+- New release
+  Resolves: #1447077
+
+* Thu Apr 06 2017 David Marlin <dmarlin@redhat.com> - 2017.3-3
+- Patch spec to get non-grub archs working again
+  Resolves: #1439395
+
+* Wed Mar 29 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.3-2
 - Backport fix for ovl selinux labeling
   Resolves: #1436751
 
