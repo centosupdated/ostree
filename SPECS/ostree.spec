@@ -1,7 +1,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2017.5
-Release: 1%{?dist}
+Release: 3%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
@@ -37,6 +37,10 @@ BuildRequires:  bison
 # Runtime requirements
 Requires: dracut
 Requires: systemd-units
+
+# this ideally should match to the glib2 version from the buildroot:
+# https://bugzilla.redhat.com/show_bug.cgi?id=1371704
+Requires: glib2 >= 2.46.2
 
 %description
 OSTree is a tool for managing bootable, immutable, versioned
@@ -138,6 +142,12 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Tue Jun 06 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-3
+- Rebuild because scratch build already exists for that NVR
+
+* Tue Jun 06 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-2
+- Add versioned runtime req on glib2 (RHBZ#1459292)
+
 * Mon May 01 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-1
 - New release
   Resolves: #1447077
