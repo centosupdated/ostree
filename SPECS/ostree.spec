@@ -1,7 +1,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2017.5
-Release: 3%{?dist}
+Version: 2017.7
+Release: 1%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
@@ -40,7 +40,7 @@ Requires: systemd-units
 
 # this ideally should match to the glib2 version from the buildroot:
 # https://bugzilla.redhat.com/show_bug.cgi?id=1371704
-Requires: glib2 >= 2.46.2
+Requires: glib2 >= 2.50
 
 %description
 OSTree is a tool for managing bootable, immutable, versioned
@@ -117,6 +117,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.so.1*
 %{_libdir}/girepository-1.0/OSTree-1.0.typelib
 %{_mandir}/man*/*.gz
+%{_prefix}/lib/systemd/system-generators/ostree-system-generator
 %{_prefix}/lib/systemd/system-preset/91-ostree.preset
 %exclude %{_sysconfdir}/grub.d/*ostree
 %exclude %{_libexecdir}/libostree/grub2*
@@ -142,17 +143,26 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
-* Tue Jun 06 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-3
-- Rebuild because scratch build already exists for that NVR
+* Mon Jun 19 2017 Colin Walters <walters@verbum.org> - 2017.7-1
+- New upstream version for 7.4
 
-* Tue Jun 06 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-2
-- Add versioned runtime req on glib2 (RHBZ#1459292)
+* Tue Jun 05 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.6-3
+- Add versioned runtime req on glib2 (RHBZ#1371704)
+
+* Mon May 22 2017 Colin Walters <walters@verbum.org> - 2017.6-2
+- New upstream version
+
+* Mon May 08 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-2
+- Rebuild for 7.4
 
 * Mon May 01 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.5-1
 - New release
   Resolves: #1447077
 
-* Thu Apr 06 2017 David Marlin <dmarlin@redhat.com> - 2017.3-3
+* Wed Apr 12 2017 Colin Walters <walters@verbum.org> - 2017.3-3
+- Rebuild for 7.4
+
+* Thu Apr 06 2017 David Marlin <dmarlin@redhat.com>
 - Patch spec to get non-grub archs working again
   Resolves: #1439395
 
