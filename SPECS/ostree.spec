@@ -1,7 +1,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2017.11
-Release: 1%{?dist}
+Version: 2017.14
+Release: 2%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
@@ -151,6 +151,12 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Tue Dec 05 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.14-2
+- Rebuild for 7.4
+
+* Tue Dec 05 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.14-1
+- New upstream version for 7.4.4
+
 * Mon Sep 25 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.11-1
 - New upstream version for 7.4.2
 
