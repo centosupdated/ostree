@@ -1,7 +1,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2017.14
-Release: 2%{?dist}
+Version: 2018.1
+Release: 4%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
@@ -9,6 +9,11 @@ Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libo
 Source1: 91-ostree.preset
 License: LGPLv2+
 URL: https://github.com/ostreedev/ostree
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1498281
+Patch0: 0001-switchroot-Ensure-sysroot-is-set-to-private-propagat.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1536991
+Patch1: 0001-deploy-SELinux-relabel-installed-kernel-initramfs-da.patch
 
 # For autosetup
 BuildRequires: git
@@ -151,8 +156,18 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
-* Tue Dec 05 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.14-2
-- Rebuild for 7.4
+* Mon Feb 05 2018 Colin Walters <walters@redhat.com> - 2018.1-4
+- Backport patch for SELinux labels of kernels in /boot
+- Resolves: #1536991
+
+* Tue Jan 30 2018 Colin Walters <walters@redhat.com> - 2018.1-3
+- Backport patch to fix mount propagation of /sysroot
+- Resolves: #1498281
+
+* Fri Jan 19 2018 Colin Walters <walters@redhat.com> - 2018.1-2
+- New upstream version for 7.5.0
+- https://github.com/ostreedev/ostree/releases/tag/v2018.1
+- https://github.com/ostreedev/ostree/releases/tag/v2017.15
 
 * Tue Dec 05 2017 Jonathan Lebon <jlebon@redhat.com> - 2017.14-1
 - New upstream version for 7.4.4
