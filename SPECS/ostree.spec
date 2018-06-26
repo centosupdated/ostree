@@ -1,19 +1,13 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2018.1
-Release: 4%{?dist}
+Version: 2018.5
+Release: 1%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
-Source1: 91-ostree.preset
 License: LGPLv2+
 URL: https://github.com/ostreedev/ostree
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1498281
-Patch0: 0001-switchroot-Ensure-sysroot-is-set-to-private-propagat.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1536991
-Patch1: 0001-deploy-SELinux-relabel-installed-kernel-initramfs-da.patch
 
 # For autosetup
 BuildRequires: git
@@ -103,7 +97,6 @@ make %{?_smp_mflags}
 %install
 make install DESTDIR=$RPM_BUILD_ROOT INSTALL="install -p -c"
 find $RPM_BUILD_ROOT -name '*.la' -delete
-install -D -m 0644 %{SOURCE1} $RPM_BUILD_ROOT/%{_prefix}/lib/systemd/system-preset/91-ostree.preset
 # Right now we aren't doing installed tests here
 rm -f %{buildroot}%{_libexecdir}/libostree/ostree-trivial-httpd
 
@@ -131,11 +124,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/girepository-1.0/OSTree-1.0.typelib
 %{_mandir}/man*/*.gz
 %{_prefix}/lib/systemd/system-generators/ostree-system-generator
-%{_prefix}/lib/systemd/system-preset/91-ostree.preset
 %exclude %{_sysconfdir}/grub.d/*ostree
 %exclude %{_libexecdir}/libostree/grub2*
-%{_prefix}/lib/ostree/ostree-prepare-root
-%{_prefix}/lib/ostree/ostree-remount
+%{_prefix}/lib/ostree
 %{_prefix}/lib/tmpfiles.d/*
 %{_libexecdir}/libostree/*
 
@@ -156,6 +147,9 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Tue May 29 2018 Jonathan Lebon <jlebon@redhat.com> - 2018.5-1
+- New upstream version for 7.5.2
+
 * Mon Feb 05 2018 Colin Walters <walters@redhat.com> - 2018.1-4
 - Backport patch for SELinux labels of kernels in /boot
 - Resolves: #1536991
