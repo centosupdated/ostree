@@ -1,13 +1,15 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2018.5
-Release: 1%{?dist}
+Version: 2019.1
+Release: 2%{?dist}
 #VCS: git:https://github.com/ostreedev/ostree
 # The source tarball is generated via make -C packaging dist-snapshot
 # which handles git submodules.
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://github.com/ostreedev/ostree
+
+Patch0: 0001-fdio-Handle-ENOTTY-from-copy_file_range.patch
 
 # For autosetup
 BuildRequires: git
@@ -41,7 +43,7 @@ Requires: systemd-units
 
 # this ideally should match to the glib2 version from the buildroot:
 # https://bugzilla.redhat.com/show_bug.cgi?id=1371704
-Requires: glib2 >= 2.50
+Requires: glib2 >= 2.56
 
 %description
 OSTree is a tool for managing bootable, immutable, versioned
@@ -77,6 +79,7 @@ GRUB2 integration for OSTree
 %package fuse
 Summary: FUSE utilities for ostree
 Requires: fuse
+Requires: %{name} = %{version}-%{release}
 
 %description fuse
 %{summary}
@@ -118,7 +121,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_sysconfdir}/ostree
 %{_datadir}/bash-completion/completions/*
 %dir %{_prefix}/lib/dracut/modules.d/98ostree
-%{_prefix}/lib/systemd/system/ostree*.service
+%{_prefix}/lib/systemd/system/ostree*.*
 %{_prefix}/lib/dracut/modules.d/98ostree/*
 %{_libdir}/*.so.1*
 %{_libdir}/girepository-1.0/OSTree-1.0.typelib
@@ -147,6 +150,13 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Thu Jul 18 2019 Colin Walters <walters@verbum.org> - 2019.1-2
+- Add patch to ignore ENOTTY from copy_file_range
+  Resolves: #1730779
+
+* Fri Jan 11 2019 Jonathan Lebon <jlebon@redhat.com> - 2019.1-1
+- New upstream version
+
 * Tue May 29 2018 Jonathan Lebon <jlebon@redhat.com> - 2018.5-1
 - New upstream version for 7.5.2
 
