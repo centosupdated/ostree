@@ -7,8 +7,8 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2019.2
-Release: 1%{?dist}
+Version: 2019.6
+Release: 2%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
@@ -162,6 +162,15 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Tue Dec 10 2019 Colin Walters <walters@verbum.org> - 2019.6-2
+- https://github.com/ostreedev/ostree/releases/tag/v2019.6
+
+* Wed Oct 30 2019 Colin Walters <walters@verbum.org> - 2019.5-1
+- https://github.com/ostreedev/ostree/releases/tag/v2019.5
+
+* Mon Oct 14 2019 Colin Walters <walters@verbum.org> - 2019.4-3
+- https://github.com/ostreedev/ostree/releases/tag/v2019.4
+
 * Wed Apr 24 2019 Jonathan Lebon <jonathan@jlebon.com> - 2019.2-1
 - https://github.com/ostreedev/ostree/releases/tag/v2019.2
 
