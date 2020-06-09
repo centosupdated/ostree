@@ -7,11 +7,13 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2019.6
-Release: 2%{?dist}
+Version: 2020.3
+Release: 3%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
+
+Patch0: 0001-switchroot-remount-Neuter-sysroot.readonly-for-now.patch
 
 BuildRequires: git
 # We always run autogen.sh
@@ -162,6 +164,13 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Thu May 21 2020 Colin Walters <walters@verbum.org> - 2020.3-3
+- Backport https://github.com/ostreedev/ostree/pull/2108
+
+* Fri May 15 2020 Colin Walters <walters@verbum.org> - 2020.3-2
+- https://github.com/ostreedev/ostree/releases/tag/v2020.3
+  Resolves: #1836306
+
 * Tue Dec 10 2019 Colin Walters <walters@verbum.org> - 2019.6-2
 - https://github.com/ostreedev/ostree/releases/tag/v2019.6
 
