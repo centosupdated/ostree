@@ -7,13 +7,11 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2020.3
-Release: 3%{?dist}
+Version: 2020.4
+Release: 1%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
-
-Patch0: 0001-switchroot-remount-Neuter-sysroot.readonly-for-now.patch
 
 BuildRequires: git
 # We always run autogen.sh
@@ -164,6 +162,11 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Tue Jul 28 2020 Colin Walters <walters@verbum.org> - 2020.4-1
+- https://github.com/ostreedev/ostree/releases/tag/v2020.4
+- We plan to use per-object-fsync for etcd in OpenShift 4
+- Resolves: #1861507
+
 * Thu May 21 2020 Colin Walters <walters@verbum.org> - 2020.3-3
 - Backport https://github.com/ostreedev/ostree/pull/2108
 
