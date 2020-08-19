@@ -7,8 +7,8 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2020.4
-Release: 1%{?dist}
+Version: 2020.5
+Release: 2%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
@@ -162,6 +162,12 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Tue Aug 18 2020 Colin Walters <walters@verbum.org> - 2020.5-2
+- Update to https://github.com/ostreedev/ostree/releases/tag/v2020.5
+  Specifically to fix readonly-sysroot for e.g. RHEL Edge and
+  older RHCOS versions
+- Related: #1861507
+
 * Tue Jul 28 2020 Colin Walters <walters@verbum.org> - 2020.4-1
 - https://github.com/ostreedev/ostree/releases/tag/v2020.4
 - We plan to use per-object-fsync for etcd in OpenShift 4
