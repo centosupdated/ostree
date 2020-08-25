@@ -8,10 +8,12 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2020.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
+
+Patch0: 0001-linuxfsutil-Pass-int-to-ioctl-not-long.patch
 
 BuildRequires: git
 # We always run autogen.sh
@@ -162,6 +164,11 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Mon Aug 24 2020 Colin Walters <walters@verbum.org> - 2020.5-3
+- Backport
+  https://github.com/ostreedev/ostree/pull/2179/commits/06ed04a816141914adb9bd3e32392801fce5bc8e
+  Resolves: #1867601
+
 * Tue Aug 18 2020 Colin Walters <walters@verbum.org> - 2020.5-2
 - Update to https://github.com/ostreedev/ostree/releases/tag/v2020.5
   Specifically to fix readonly-sysroot for e.g. RHEL Edge and
