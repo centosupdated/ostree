@@ -8,12 +8,14 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2020.5
-Release: 3%{?dist}
+Release: 4%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
 
 Patch0: 0001-linuxfsutil-Pass-int-to-ioctl-not-long.patch
+Patch1: 0001-ostree-prepare-root-Fix-etc-bind-mount.patch
+Patch2: 0001-ostree-remount-Remount-etc-rw-if-needed.patch
 
 BuildRequires: git
 # We always run autogen.sh
@@ -164,6 +166,9 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Wed Sep 09 2020 Colin Walters <walters@verbum.org> - 2020.5-4
+- Backport patches for https://bugzilla.redhat.com/show_bug.cgi?id=1875567
+
 * Mon Aug 24 2020 Colin Walters <walters@verbum.org> - 2020.5-3
 - Backport
   https://github.com/ostreedev/ostree/pull/2179/commits/06ed04a816141914adb9bd3e32392801fce5bc8e
