@@ -7,8 +7,8 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2021.5
-Release: 3%{?dist}
+Version: 2021.6
+Release: 1%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
@@ -168,6 +168,11 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Fri Nov 26 2021 Luca BRUNO <lucab@redhat.com> - 2021.6-1
+- New upstream version
+  https://github.com/ostreedev/ostree/releases/tag/v2021.6
+  Resolves: rhbz#2026931
+
 * Tue Oct 19 2021 Colin Walters <walters@verbum.org> - 2021.5-3
 - Pointless rebuild to re-trigger gating etc
 
