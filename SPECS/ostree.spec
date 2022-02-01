@@ -8,10 +8,15 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2021.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
+
+# https://github.com/ostreedev/ostree/pull/2453/commits/e6a560b40797324aa8b90e7100c6d50bff91f14d
+# https://bugzilla.redhat.com/show_bug.cgi?id=2027788
+# https://bugzilla.redhat.com/show_bug.cgi?id=1945274
+Patch0: 0001-deploy-Ignore-sockets-fifos-in-etc-during-merge.patch
 
 BuildRequires: make
 BuildRequires: git
@@ -163,6 +168,11 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Tue Nov 30 2021 Colin Walters <walters@verbum.org> - 2021.3-2
+- Backport
+  https://github.com/ostreedev/ostree/pull/2453/commits/e6a560b40797324aa8b90e7100c6d50bff91f14d
+  Resolves: rhbz#2029578
+
 * Tue Jul 20 2021 Luca BRUNO <lucab@redhat.com> - 2021.3-1
 - New upstream version
   https://github.com/ostreedev/ostree/releases/tag/v2021.3
