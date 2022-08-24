@@ -8,7 +8,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2022.2
-Release: 4%{?dist}
+Release: 5%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
@@ -21,6 +21,8 @@ Patch2: 0003-repo-Factor-out-_ostree_repo_auto_transaction_new.patch
 Patch3: 0004-repo-Correctly-initialize-refcount-of-temporary-tran.patch
 Patch4: 0005-deploy-Try-to-rebuild-policy-in-new-deployment-if-ne.patch
 Patch5: 0006-deploy-Be-a-bit-more-verbose-about-SELinux-bits.patch
+Patch6: 0007-backport-GH2694-secure-execution-enablement-s390x.patch
+Patch7: 0008-backport-GH2696-ed25519-verify-signatures-minimum-length.patch
 
 BuildRequires: make
 BuildRequires: git
@@ -172,6 +174,14 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Tue Aug 23 2022 Luca BRUNO <lucab@redhat.com> - 2022.2-5
+- Backport enablement patches for Secure Execution on s390x
+  https://github.com/ostreedev/ostree/pull/2694
+  Resolves: rhbz#2120522
+- Backport security fix to verify signatures are minimum length (advisory GHSA-gqf4-p3gv-g8vw)
+  https://github.com/ostreedev/ostree/pull/2696
+  Resolves: rhbz#2119444
+
 * Wed May 04 2022 Colin Walters <walters@verbum.org> - 2022.2-4
 - Backport patches from 2022.3, particularly SELinux
   Resolves: rhbz#2057497
