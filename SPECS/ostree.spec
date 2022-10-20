@@ -8,7 +8,7 @@
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
 Version: 2022.2
-Release: 5%{?dist}
+Release: 6%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
@@ -23,6 +23,7 @@ Patch4: 0005-deploy-Try-to-rebuild-policy-in-new-deployment-if-ne.patch
 Patch5: 0006-deploy-Be-a-bit-more-verbose-about-SELinux-bits.patch
 Patch6: 0007-backport-GH2694-secure-execution-enablement-s390x.patch
 Patch7: 0008-backport-GH2696-ed25519-verify-signatures-minimum-length.patch
+Patch8: 0001-Support-overlayfs-whiteouts-on-checkout.patch
 
 BuildRequires: make
 BuildRequires: git
@@ -174,6 +175,10 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Fri Oct 14 2022 Colin Walters <walters@verbum.org> - 2022.2-6
+- Backport https://github.com/ostreedev/ostree/commit/0085494e350c72599fc5c0e00422885d80b3c660
+- Resolves: rhbz#2134629
+
 * Tue Aug 23 2022 Luca BRUNO <lucab@redhat.com> - 2022.2-5
 - Backport enablement patches for Secure Execution on s390x
   https://github.com/ostreedev/ostree/pull/2694
