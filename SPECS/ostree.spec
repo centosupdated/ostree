@@ -168,10 +168,19 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
-* Fri Sep 23 2022 Luca BRUNO <lucab@redhat.com> - 2022.5-1
+* Mon Aug 22 2022 Luca BRUNO <lucab@redhat.com> - 2022.5-1
 - New upstream version
   https://github.com/ostreedev/ostree/releases/tag/v2022.5
-  Resolves: rhbz#2127868
+  Resolves: rhbz#2119815
+
+* Thu May 05 2022 Colin Walters <walters@verbum.org> - 2022.3-2
+- https://github.com/ostreedev/ostree/releases/tag/v2022.3
+  Resolves: rhbz#2081840
+
+* Fri Apr 01 2022 Luca BRUNO <lucab@redhat.com> - 2022.2-1
+- New upstream version
+  https://github.com/ostreedev/ostree/releases/tag/v2022.2
+  Resolves: rhbz#2070964
 
 * Mon Jan 10 2022 Colin Walters <walters@verbum.org> - 2022.1-2
 - Rebase to 2022.1
