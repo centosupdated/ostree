@@ -7,9 +7,12 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2022.5
-Release: 1%{?dist}
+Version: 2022.6
+Release: 3%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
+Source1: ostree-readonly-sysroot-migration
+Source2: ostree-readonly-sysroot-migration.service
+
 License: LGPLv2+
 URL: https://ostree.readthedocs.io/en/latest/
 
@@ -109,6 +112,10 @@ env NOCONFIGURE=1 ./autogen.sh
 %make_build
 
 %install
+install -m 644 -D %{SOURCE2} %{buildroot}/usr/lib/systemd/system/ostree-readonly-sysroot-migration.service
+install -m 755 -D %{SOURCE1} %{buildroot}/usr/libexec/ostree-readonly-sysroot-migration
+install -dm0755 %{buildroot}%{_unitdir}/multi-user.target.wants/
+ln -sf ../ostree-readonly-sysroot-migration.service %{buildroot}%{_unitdir}/multi-user.target.wants/
 %make_install INSTALL="install -p -c"
 find %{buildroot} -name '*.la' -delete
 
@@ -139,6 +146,9 @@ find %{buildroot} -name '*.la' -delete
 %{_prefix}/lib/ostree
 # Moved in git master
 %{_libexecdir}/libostree/*
+%{_prefix}/lib/systemd/system/ostree-readonly-sysroot-migration.service
+%{_libexecdir}/ostree-readonly-sysroot-migration
+%{_unitdir}/multi-user.target.wants/ostree-readonly-sysroot-migration.service
 
 %files libs
 %{_sysconfdir}/ostree
@@ -168,6 +178,17 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Thu Feb 9 2023 Sayan Paul <saypaul@redhat.com> - 2022.6-3
+- Resolves: rhbz#2167344
+
+* Wed Dec 14 2022 Sayan Paul <saypaul@redhat.com> - 2022.6-2
+- Resolves: rhbz#2060976
+
+* Thu Oct 13 2022 Luca BRUNO <lucab@redhat.com> - 2022.6-1
+- New upstream version
+  https://github.com/ostreedev/ostree/releases/tag/v2022.6
+  Resolves: rhbz#2134054
+
 * Mon Aug 22 2022 Luca BRUNO <lucab@redhat.com> - 2022.5-1
 - New upstream version
   https://github.com/ostreedev/ostree/releases/tag/v2022.5
