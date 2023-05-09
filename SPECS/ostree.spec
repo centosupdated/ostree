@@ -7,7 +7,7 @@
 
 Summary: Tool for managing bootable, immutable filesystem trees
 Name: ostree
-Version: 2022.5
+Version: 2022.6
 Release: 1%{?dist}
 Source0: https://github.com/ostreedev/%{name}/releases/download/v%{version}/libostree-%{version}.tar.xz
 License: LGPLv2+
@@ -168,6 +168,11 @@ find %{buildroot} -name '*.la' -delete
 %endif
 
 %changelog
+* Thu Oct 13 2022 Luca BRUNO <lucab@redhat.com> - 2022.6-1
+- New upstream version
+  https://github.com/ostreedev/ostree/releases/tag/v2022.6
+  Resolves: rhbz#2134054
+
 * Mon Aug 22 2022 Luca BRUNO <lucab@redhat.com> - 2022.5-1
 - New upstream version
   https://github.com/ostreedev/ostree/releases/tag/v2022.5
